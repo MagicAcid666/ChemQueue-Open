@@ -1,6 +1,6 @@
 # ChemQueue Open
 
-[中文](README.md) · [v0.1.0-beta.5 pre-release](https://github.com/MagicAcid666/ChemQueue-Open/releases/tag/v0.1.0-beta.5) · [Changelog](CHANGELOG.md) · [MIT](LICENSE) · [Privacy and security](SECURITY.md)
+[中文](README.md) · [Windows R1](https://github.com/MagicAcid666/ChemQueue-Open/releases/tag/v0.1.0-beta.5-r1) · [Original release and macOS](https://github.com/MagicAcid666/ChemQueue-Open/releases/tag/v0.1.0-beta.5) · [Changelog](CHANGELOG.md) · [MIT](LICENSE) · [Privacy and security](SECURITY.md)
 
 Manage computational chemistry jobs from your desktop. Check available nodes across clusters, submit and track jobs, transfer files, and group Gaussian logs into projects to compare energies and plot reaction profiles.
 
@@ -10,8 +10,10 @@ Choose **PBS / Torque**, **Slurm** or **file-only** mode. The interface and manu
 
 | Application | Requirements | After extracting the entire ZIP |
 | --- | --- | --- |
-| [Windows x64 · ZIP](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5/ChemQueue-Open-Windows-x64.zip) | Windows 10 / 11, Edge recommended | Keep the `_internal` folder and double-click `ChemQueue.exe` |
+| [Windows x64 R1 · ZIP](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5-r1/ChemQueue-Open-Windows-x64-r1.zip) | Windows 10 / 11, Edge recommended | Keep the `_internal` folder and double-click `ChemQueue.exe` |
 | [macOS Universal · ZIP](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5/ChemQueue-Open-macOS-Universal.zip) | macOS 14+, Apple silicon or Intel | Double-click `ChemQueue Open.app` |
+
+**Windows R1** keeps connection edits and server selections intact when saving the other pane. Save each pane separately. Finish pending transfers and local batches, quit the old app and extract R1 into a new folder. The app still shows `v0.1.0-beta.5`. Check the `-r1.zip` filename and checksum. The macOS build is unchanged.
 
 Both packages include Python and the Chinese manual. **Code → Download ZIP** provides source code. Install [Ester Studio and TSFlow](#optional-upstream-applications) separately if needed.
 
@@ -20,12 +22,12 @@ Both packages include Python and the Chinese manual. **Code → Download ZIP** p
 <details>
 <summary>Verify the SHA-256 checksum</summary>
 
-Open [SHA256SUMS.txt](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5/SHA256SUMS.txt). Run the command for your platform in the download folder and compare the full hash with the entry for your ZIP, ignoring letter case. If they differ, do not run the app.
+Choose the matching checksum file for [Windows R1](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5-r1/SHA256SUMS.txt) or [macOS](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5/SHA256SUMS.txt). Run the command for your platform in the download folder and compare the full hash with the entry for your ZIP, ignoring letter case. If they differ, do not run the app.
 
 Windows PowerShell
 
 ```powershell
-Get-FileHash .\ChemQueue-Open-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\ChemQueue-Open-Windows-x64-r1.zip -Algorithm SHA256
 ```
 
 macOS Terminal
@@ -45,11 +47,14 @@ Open PowerShell or Terminal in the extracted app folder and run the correspondin
 - Windows — `.\ChemQueue.exe --demo`
 - macOS — `open "ChemQueue Open.app" --args --demo`
 
-Look for **Alpha** and **Beta** on the dashboard. Check free cores and queued jobs. Under **项目与结果** (Projects), open **示例反应路径** (Sample reaction path) and select **完成矩阵** (Completion matrix).
+1. Find **Alpha** and **Beta** on the dashboard. Star `Water_opt`, select **星标** (Starred) and open **分析** (Analysis) to inspect the energy and convergence curves.
+2. Under **项目与结果** (Projects), open **示例反应路径** (Sample reaction path) and select **完成矩阵** (Completion matrix). **The matrix starts empty.** Choose **教学示例** (Tutorial) for an 11-step example. Look for the missing reverse IRC step for TS.
+3. To build rows from project jobs, choose **退出示例** (Exit tutorial) and **从作业建行** (Build rows from jobs). Check the grouping and skipped jobs, then select **保存新行** (Save new rows). This does not submit jobs.
+4. Close the matrix and select **反应路径与能垒 → 教学示例** for two competing pathways. To quit, use the power button and **退出程序**. Closing the window on Windows may leave the app running in the tray.
 
 ![Synthetic queues and node availability](docs/screenshots/dashboard.png)
 
-Open `ChemQueue-Open-Manual.html` in the extracted folder, or select **Download raw file** on the [manual page](docs/guide.html) and open the saved file locally.
+[Download the updated Chinese manual (PDF)](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5-r1/ChemQueue-Open-Manual-zh-CN-r1.pdf), open `ChemQueue-Open-Manual.html` in the extracted folder, or select **Download raw file** on the [manual page](docs/guide.html) and open the saved file locally.
 
 [Connect a cluster](#connect-a-cluster) · [SSH troubleshooting](#ssh-troubleshooting) · [Run from source](#run-from-source) · [Report a problem](#support)
 
@@ -62,7 +67,7 @@ In **项目与结果** (Projects), select related calculations and choose **归�
 ## Connect a cluster
 
 1. Confirm SSH, remote Python availability and the host fingerprint with your administrator. Save the verified host key in `known_hosts` for the correct port. Choose **本机 SSH 密钥** to use system OpenSSH or **内置 SSH 密钥** to use the bundled SSH client. Neither reads SSH config aliases or jump hosts.
-2. Launch without `--demo`. In **服务器设置**, add an alias, host, port, username, scheduler and authentication method. Configure resources, queue or partition and executable paths per server. Enable any subset of 1–32 entries and apply your selection. Restart after editing an active list. Use a new alias for a different target.
+2. Launch without `--demo`. In **服务器设置**, add an alias, host, port, username, scheduler and authentication method. Configure resources, queue or partition and executable paths per server. Start the alias with an English letter and use up to 24 letters, digits, underscores or hyphens. Choose **保存连接** (Save connection) before changing the selection. New entries are enabled by default. **应用选择** (Apply selection) stays disabled until you change which of the 1–32 servers are enabled. Open the dashboard and click **连接服务器** (Connect). Restart after editing an active list. Use a new alias for a different target.
 3. Passwords are entered at login. Auto-connect is opt-in. Windows can store passwords in Credential Manager. Limit monitoring to your own folders on shared accounts. Check command detection and resource units before submitting an authorized small test.
 4. PBS/Torque and [Slurm](docs/slurm.md) support queue and node monitoring, job control, throttled batches and multi-step calculations. Slurm was tested with simulations. Site policies and output formats vary. Use file-only mode for transfers without a supported scheduler.
 

@@ -46,8 +46,8 @@ header span,footer span:last-child{white-space:nowrap}
 </style>
 <nav id="menu" aria-label="手册目录"><strong>ChemQueue Open　/　使用手册</strong><a href="#s0">01　开始使用</a><a href="#s1">02　连接服务器</a><a href="#s2">03　密钥登录</a><a href="#s3">04　旧式 RSA 兼容</a><a href="#s4">05　登录故障排查</a><a href="#s5">06　监控与资源</a><a href="#s6">07　提交作业</a><a href="#s7">08　星标与文件</a><a href="#s8">09　项目与分析</a><a href="#s9">10　自动化</a><a href="#s10">11　维护与备份</a><a href="#s11">12　外部软件</a></nav>
 <section id="s0"><header><b><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#087b74"/><path d="M8 12l10-5 10 5-10 5zM8 18l10 5 10-5M8 24l10 5 10-5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>ChemQueue Open</b><span>01　/　开始使用</span></header>
-<small>从离线演示开始</small><h1>ChemQueue Open 使用手册</h1><p class="byline"><span>作者</span>魔酸、GPT龙娘<em>v0.1.0-beta.5</em></p><p class="lead">用一台或多台计算服务器管理作业、收取日志、整理结果。手册中的主机、账号与目录均为虚构示例。</p><div class="jump"><strong>连接速查</strong><a class="ref" href="#s1">02　添加服务器</a><a class="ref" href="#s2">03　选密钥</a><a class="ref" href="#s3">04　旧式 RSA</a><a class="ref" href="#s4">05　查报错</a></div>
-<article><h3>Windows 10 / 11 · x64</h3><p>完整解压 Windows 版 ZIP。双击 <code>ChemQueue.exe</code>，保留旁边的 <code>_internal</code> 文件夹。免安装版自带 Python，建议保留 Microsoft Edge。</p></article>
+<small>从离线演示开始</small><h1>ChemQueue Open 使用手册</h1><p class="byline"><span>作者</span>魔酸、GPT龙娘<em>v0.1.0-beta.5 · Windows R1</em></p><p class="lead">用一台或多台计算服务器管理作业、收取日志、整理结果。手册中的主机、账号与目录均为虚构示例。</p><div class="jump"><strong>连接速查</strong><a class="ref" href="#s1">02　添加服务器</a><a class="ref" href="#s2">03　选密钥</a><a class="ref" href="#s3">04　旧式 RSA</a><a class="ref" href="#s4">05　查报错</a></div>
+<article><h3>Windows 10 / 11 · x64</h3><p>选文件名以 <code>-r1.zip</code> 结尾的包。退出旧版后完整解压到新目录，保留 <code>_internal</code>，双击 <code>ChemQueue.exe</code>。程序仍显示基础版本号。</p></article>
 <article><h3>macOS 14 或更高版本 · Apple 芯片和 Intel</h3><p>在 Mac 上用系统归档工具解压，双击 <code>ChemQueue Open.app</code>。面板会在默认浏览器中打开。此包为未公证的试用版，尚未在 Mac 实机验收。系统阻止打开时请先核对来源，联系提供者，不要关闭系统安全防护。</p></article>
 <table><thead><tr><th>位置</th><th>用来做什么</th></tr></thead><tbody><tr><td>控制台</td><td>看实时队列、可用资源和运行状态，给作业加星。</td></tr><tr><td>远程文件</td><td>查看服务器文件、上传输入、下载结果和选择提交脚本。</td></tr><tr><td>项目与结果</td><td>按课题整理记录，搜索历史、对比结果、检查完成情况。</td></tr></tbody></table>
 <article><h3>离线体验</h3><p>在解压目录打开 PowerShell 或终端，执行下方对应命令。演示会显示 Alpha 与 Beta 两台虚构服务器，不读取正式连接。</p><pre>Windows　.\ChemQueue.exe --demo
@@ -60,13 +60,13 @@ macOS　open "ChemQueue Open.app" --args --demo</pre></article>
 <article><h3>1　先确认连到的是哪台服务器</h3><p>打开 Windows PowerShell 或 Mac 终端，用实际地址连接。首次连接时，将终端显示的指纹与管理员通过可信渠道提供的指纹逐字核对，匹配后才接受。</p>
 <pre>ssh -p 22 member@cluster.example.org</pre>
 <p>主机记录通常保存在 Windows 的 <code>%USERPROFILE%\.ssh\known_hosts</code> 或 Mac 的 <code>~/.ssh/known_hosts</code>。非默认端口需有对应记录。若主机密钥变化，先暂停连接，见<a class="ref" href="#s3">第 04 页</a>。</p></article>
-<article><h3>2　添加服务器，选对调度系统</h3><p>在「服务器设置」点「添加服务器」。连接别名用于面板显示，可填 <code>ClusterA</code>。服务器地址只填主机名或 IP，端口和用户名分栏填写。更换地址、端口、用户名或调度系统时，请新建别名。</p></article>
+<article><h3>2　添加服务器，选对调度系统</h3><p>在「服务器设置」点「添加服务器」。别名如 <code>ClusterA</code>，用英文字母开头，限 1–24 位英文、数字、下划线或短横线。服务器地址只填主机名或 IP，端口和用户名分栏填写。更换地址、端口、用户名或调度系统时，请新建别名。</p></article>
 <table><thead><tr><th>调度系统</th><th>选择依据</th></tr></thead><tbody>
 <tr><td>PBS / Torque</td><td>常用 qstat、qsub。队列名可留空，使用站点默认值。</td></tr>
 <tr><td>Slurm</td><td>常用 squeue、sbatch。按站点填写分区，当前已做模拟测试。</td></tr>
 <tr><td>仅文件传输</td><td>只浏览、上传和下载。登录后不显示计算队列。</td></tr></tbody></table>
-<article><h3>3　保存并连接</h3><p>选择「账号密码」或<a class="ref" href="#s2">两种 SSH 密钥方式之一</a>，点击「保存连接」。可保存 1–32 台，勾选要启用的服务器。若改了勾选，点「应用选择」，再进入控制台。取消勾选会保留配置和历史。</p>
-<p>在对应卡片点「连接服务器」，确认登录方式。密码只在登录窗口输入。连接后点卡片齿轮，再点「检测连接」，确认 SSH 和调度器命令可用。</p></article>
+<article><h3>3　保存并连接</h3><p>选择密码或<a class="ref" href="#s2">SSH 密钥</a>后点「保存连接」。新连接默认启用，可存 1–32 台。改了勾选才点「应用选择」。Windows R1 会保留另一侧的草稿，两处改动仍要分别保存。</p>
+<p>进入控制台，点「连接服务器」。密码只在登录窗口输入。连接后点卡片齿轮 →「检测连接」。控制台运行期间修改服务器列表，需完整退出后再启动。</p></article>
 <aside><b>自动连接</b>手动验证成功后再勾选「下次启动时自动连接」。密码自动登录还需在 Windows 登录窗口勾选保存到凭据管理器。Mac 版不保存密码，可使用无需交互的密钥。</aside>
 <footer><span>使用手册　·　v0.1.0-beta.5</span><a href="#menu">返回目录 ↑</a><span>02　/　12</span></footer></section>
 <section id="s2"><header><b><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#087b74"/><path d="M8 12l10-5 10 5-10 5zM8 18l10 5 10-5M8 24l10 5 10-5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>ChemQueue Open</b><span>03　/　密钥登录</span></header>
@@ -143,7 +143,7 @@ macOS　open "ChemQueue Open.app" --args --demo</pre></article>
 <section id="s8"><header><b><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#087b74"/><path d="M8 12l10-5 10 5-10 5zM8 18l10 5 10-5M8 24l10 5 10-5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>ChemQueue Open</b><span>09　/　项目与分析</span></header>
 <small>把计算归入项目，检查结果</small><h2>手动归档与结果分析</h2><p class="lead">例如建立「水分子练习」项目，将优化、频率和单点记录归到一起。以下操作不移动远端目录。</p><article><h3>1　建立项目</h3><p>进入「项目与结果」，点「新建项目」并命名。用「文件夹」或「高级搜索」缩小范围，勾选目标记录，确认数量后点「归入项目」。从左栏打开对应项目，检查记录和完成率。</p></article>
 <article><h3>2　核对日志</h3><p>打开计算分析，检查结束标记、电子能、收敛情况、结构与虚频。离队只说明作业已离开队列。日志缺失、尾段被截断或证据冲突时，请核对完整原始日志。</p></article>
-<table><thead><tr><th>要回答的问题</th><th>建议使用的入口与核对项</th></tr></thead><tbody><tr><td>哪些步骤还没完成？</td><td>完成矩阵。按结构和计算阶段核对缺项、异常与重复项。</td></tr><tr><td>如何比较多个结果？</td><td>结果对比、构象叠合与去重。先核对电荷、自旋、计算方法与原子对应关系。</td></tr><tr><td>过渡态是否合理？</td><td>过渡态验证与 IRC。查看虚频振动方向，再检查两个端点是否对应预期结构。</td></tr><tr><td>如何画能垒图？</td><td>反应路径与能垒。指定参考态，核对每个点的单点能、热校正来源、温度与单位。</td></tr></tbody></table>
+<table><thead><tr><th>要回答的问题</th><th>建议使用的入口与核对项</th></tr></thead><tbody><tr><td>哪些步骤还没完成？</td><td>「完成矩阵」初次为空。点「教学示例」练习，或点「从作业建行」，核对分组后「保存新行」。</td></tr><tr><td>如何比较多个结果？</td><td>结果对比、构象叠合与去重。先核对电荷、自旋、计算方法与原子对应关系。</td></tr><tr><td>过渡态是否合理？</td><td>过渡态验证与 IRC。查看虚频振动方向，再检查两个端点是否对应预期结构。</td></tr><tr><td>如何画能垒图？</td><td>「反应路径与能垒」可点「教学示例」。正式绘图要核对参考态、单点能、热校正、温度和单位。</td></tr></tbody></table>
 <article><h3>3　处理异常与分享结果</h3><p>打开「结果质检」或「异常助手」核对异常。导出 CSV 前检查账号和路径列。对外交流可以生成科研结果复核包，选择脱敏范围，先预览清单再导出。接收方可用「校验复核包」检查完整性。</p></article>
 <aside class=""><b>提示</b>能垒和选择性对参考态、温度、低频处理与结构配对敏感。教学示例仅用于练习操作，正式结论请以原始数据和人工复核为准。</aside>
 <footer><span>使用手册　·　v0.1.0-beta.5</span><a href="#menu">返回目录 ↑</a><span>09　/　12</span></footer></section>

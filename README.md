@@ -1,6 +1,6 @@
 # ChemQueue Open
 
-[English](README.en.md) · [v0.1.0-beta.5 预发布](https://github.com/MagicAcid666/ChemQueue-Open/releases/tag/v0.1.0-beta.5) · [更新记录](CHANGELOG.md) · [MIT](LICENSE) · [隐私与安全](SECURITY.md)
+[English](README.en.md) · [Windows R1](https://github.com/MagicAcid666/ChemQueue-Open/releases/tag/v0.1.0-beta.5-r1) · [原版与 macOS](https://github.com/MagicAcid666/ChemQueue-Open/releases/tag/v0.1.0-beta.5) · [更新记录](CHANGELOG.md) · [MIT](LICENSE) · [隐私与安全](SECURITY.md)
 
 在自己的电脑上管理计算化学作业。一个面板就能查看多台集群的空闲节点、提交和跟踪作业、传输文件，再把 Gaussian 日志归入项目，比较能量并绘制反应路径。
 
@@ -10,8 +10,10 @@
 
 | 下载应用包 | 系统要求 | 完整解压后 |
 | --- | --- | --- |
-| [Windows x64 · ZIP](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5/ChemQueue-Open-Windows-x64.zip) | Windows 10 / 11，建议保留 Edge | 保留 `_internal` 文件夹，双击 `ChemQueue.exe` |
+| [Windows x64 R1 · ZIP](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5-r1/ChemQueue-Open-Windows-x64-r1.zip) | Windows 10 / 11，建议保留 Edge | 保留 `_internal` 文件夹，双击 `ChemQueue.exe` |
 | [macOS 通用版 · ZIP](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5/ChemQueue-Open-macOS-Universal.zip) | macOS 14+，Apple 芯片或 Intel | 双击 `ChemQueue Open.app` |
+
+**Windows R1** 修复了保存连接时勾选丢失、应用选择时参数被清空的问题。升级前请结束本地传输和待投递批次，完整退出旧版，再解压到新目录。程序内仍显示基础版本 `v0.1.0-beta.5`，请通过 `-r1.zip` 文件名和下方校验值辨认。macOS 包未变。
 
 两个包均自带运行环境和中文手册，**无需另外安装 Python**。GitHub 的 **Code → Download ZIP** 下载的是源码。可选的 [ES 和 TSFlow](#可选的原版软件) 需要单独安装。
 
@@ -20,12 +22,12 @@
 <details>
 <summary>如何核对下载文件的 SHA-256？</summary>
 
-打开 [SHA256SUMS.txt](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5/SHA256SUMS.txt)，在 ZIP 所在目录运行对应命令。将输出的完整哈希值与清单中同名文件那一行逐位比较，忽略字母大小写。若不一致，请勿运行。
+打开与平台对应的清单，[Windows R1](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5-r1/SHA256SUMS.txt) 或 [macOS](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5/SHA256SUMS.txt)，在 ZIP 所在目录运行对应命令。将输出的完整哈希值与清单中同名文件那一行逐位比较，忽略字母大小写。若不一致，请勿运行。
 
 Windows PowerShell
 
 ```powershell
-Get-FileHash .\ChemQueue-Open-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\ChemQueue-Open-Windows-x64-r1.zip -Algorithm SHA256
 ```
 
 macOS 终端
@@ -45,11 +47,14 @@ shasum -a 256 ChemQueue-Open-macOS-Universal.zip
 - Windows　`.\ChemQueue.exe --demo`
 - macOS　`open "ChemQueue Open.app" --args --demo`
 
-看到 **Alpha** 和 **Beta** 两台虚构服务器后，先在「控制台」查看空闲核心和排队任务，再到「项目与结果」打开「示例反应路径」查看「完成矩阵」。
+1. 在「控制台」查看 **Alpha** 和 **Beta** 两台虚构服务器。给 `Water_opt` 加星，再点「星标」，应只剩这一项。点「分析」查看能量与收敛曲线。
+2. 进入「项目与结果」→「示例反应路径」→「完成矩阵」。**第一次打开是空表**。点「教学示例」查看 11 步示例，试着找出 TS 缺少的反向 IRC。
+3. 想根据项目记录生成矩阵，先点「退出示例」，再点「从作业建行」。检查同名构象和跳过的记录，再点「保存新行」。建行不会提交作业。
+4. 关闭矩阵，点「反应路径与能垒」→「教学示例」，比较两条竞争通道。演示结束后点面板电源键 →「退出程序」。Windows 右上角的 × 可能只将程序收进托盘。
 
 ![离线演示中的任务状态、节点余量和任务列表](docs/screenshots/dashboard.png)
 
-**图文手册**　打开解压目录中的 `ChemQueue-Open-Manual.html`。若从 [GitHub 上的手册文件](docs/guide.html) 下载，请点右上角的 **Download raw file**，保存后用浏览器打开。手册作者为魔酸、GPT龙娘。
+**图文手册**　[下载 R1 中文手册（PDF）](https://github.com/MagicAcid666/ChemQueue-Open/releases/download/v0.1.0-beta.5-r1/ChemQueue-Open-Manual-zh-CN-r1.pdf)，或打开解压目录中的 `ChemQueue-Open-Manual.html`。若从 [GitHub 上的手册文件](docs/guide.html) 下载，请点右上角的 **Download raw file**，保存后用浏览器打开。手册作者为魔酸、GPT龙娘。
 
 [配置服务器](#接入自己的服务器) · [SSH 登录排查](#ssh-登录排查) · [源码运行](#从源码运行) · [反馈问题](#开发与反馈)
 
@@ -62,8 +67,8 @@ shasum -a 256 ChemQueue-Open-macOS-Universal.zip
 ## 接入自己的服务器
 
 1. 确认登录节点允许 SSH 与 Python，并在终端通过管理员提供的可信渠道核对主机指纹，保存到当前用户的 `known_hosts`。非标准端口需核对对应端口的主机记录。「本机 SSH 密钥」使用系统 OpenSSH，「内置 SSH 密钥」使用程序自带的客户端。两者都不读取 SSH 配置文件里的主机别名和跳板设置。需要代理的站点应先确认网络可达。
-2. 退出演示后双击程序。源码用户按[从源码运行](#从源码运行)启动，去掉 `--demo`。首次启动显示服务器设置。填写别名、主机、端口、登录名、调度系统和登录方式。PBS 用户可填写队列，Slurm 用户可填写分区。两者都能分别保存默认资源和 g16 路径。
-3. 可保存 1–32 台服务器。勾选要启用的连接，修改勾选后点「应用选择」，再点「进入控制台」。密码只在登录窗口输入。默认不自动登录。需要自动登录时单独开启自动连接，Windows 密码登录还要选择保存凭据。Mac 仅在当前会话使用密码，面板在默认浏览器中打开，通知显示在面板内。
+2. 退出演示后双击程序。源码用户按[从源码运行](#从源码运行)启动，去掉 `--demo`。首次启动显示服务器设置。填写别名、主机、端口、登录名、调度系统和登录方式。别名如 `ClusterA`，用英文字母开头，限 1–24 位英文、数字、下划线或短横线。PBS 用户可填写队列，Slurm 用户可填写分区。两者都能分别保存默认资源和 g16 路径。
+3. 点「保存连接」后，新增服务器默认已勾选，可保存 1–32 台。**「应用选择」为灰色时无需点击**。「保存连接」保存右侧参数，「应用选择」保存左侧勾选。两边都改时请分别保存。原版请先保存右侧，再更改左侧勾选。进入控制台后点「连接服务器」。密码只在登录窗口输入。默认不自动登录。需要自动登录时单独开启自动连接，Windows 密码登录还要选择保存凭据。Mac 仅在当前会话使用密码，面板在默认浏览器中打开，通知显示在面板内。
 4. 连接后先在卡片设置里检测命令，再和集群终端对照任务、节点与目录。共用账号建议配置「只监控指定文件夹」。如果需要提交任务，先用获准的小算例确认队列、资源单位、命令和输出路径。
 5. 已运行的面板修改服务器列表后需完整退出并重开。别名与登录目标及调度器绑定，换目标时新建别名。移除连接前先删除保存的密码并断开连接。移除连接会保留历史。
 

@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## v0.1.0-beta.5-r1 · Windows
+
+- 「保存连接」和「应用选择」分别保存连接参数与服务器勾选，保留另一侧尚未保存的改动。离开未保存的连接编辑时增加确认提示。
+- 补充别名规则、手动启用服务器、完成矩阵入门和离线演示说明。主程序仍显示 v0.1.0-beta.5，原预发布与 macOS 包保持不变。
+
+Windows R1 preserves pending changes in the other pane when saving server settings. It adds a discard prompt and updates the setup and demo instructions. The executable retains the base version.
+
 ## v0.1.0-beta.5
 
 - 手机只读页隐藏账号别名，改用每次共享的临时服务器编号。刷新手机页面后请重新扫码。浏览器和终端启动入口改用一次性链接。

@@ -59,7 +59,21 @@ with tempfile.TemporaryDirectory() as tmp:
    await p.click('#save');
    await p.waitForSelector('[data-site='+id+']');
   }
-  for(const selector of ['files','slurm'])await p.uncheck('#sites input[value='+selector+']');
+  // Selection and connection details are saved separately. Neither save should
+  // silently replace a draft in the other pane.
+  await p.click('[data-site=pbs]');
+  await p.fill('[name=cores]','7');
+  await p.uncheck('#sites input[value=files]');
+  await p.click('#applySites');
+  await p.waitForFunction(()=>document.querySelector('#applySites').disabled && !document.querySelector('#enter').disabled);
+  assert.equal(await p.inputValue('[name=id]'),'pbs');
+  assert.equal(await p.inputValue('[name=cores]'),'7');
+  await p.uncheck('#sites input[value=slurm]');
+  await p.click('#save');
+  await p.waitForFunction(()=>document.querySelector('#message').textContent.includes('连接已保存'));
+  assert.equal(await p.locator('#sites input:checked').count(),1);
+  assert.ok(await p.isDisabled('#enter'));
+  assert.ok(await p.isEnabled('#applySites'));
   await p.click('#applySites');
   await p.waitForFunction(()=>document.querySelector('#applySites').disabled && !document.querySelector('#enter').disabled);
   await p.reload();await p.waitForSelector('[data-site=slurm]');
@@ -67,6 +81,7 @@ with tempfile.TemporaryDirectory() as tmp:
   await p.click('[data-site=slurm]');
   assert.equal(await p.isChecked('[name=legacyHostRSA]'),true);
   await p.click('[data-site=pbs]');
+  assert.equal(await p.inputValue('[name=cores]'),'7');
   assert.equal(await p.isChecked('[name=legacyHostRSA]'),false);
   for(const selector of ['files','slurm'])await p.check('#sites input[value='+selector+']');
   await p.click('#applySites');

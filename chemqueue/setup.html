@@ -9,7 +9,7 @@
 <button type="button" id="applySites" disabled>应用选择</button></aside>
 <form id="profile" autocomplete="off">
 <h2 id="title">新连接</h2>
-<label>连接别名<input required name="id" maxlength="24" placeholder="例如 ClusterA" pattern="[A-Za-z][A-Za-z0-9_\-]{0,23}"></label>
+<label>连接别名<input required name="id" maxlength="24" placeholder="英文开头，例如 ClusterA" title="1–24 位，英文字母开头，只用英文字母、数字、下划线或短横线" pattern="[A-Za-z][A-Za-z0-9_\-]{0,23}"></label>
 <label>调度系统<select name="scheduler"><option value="pbs">PBS / Torque</option><option value="slurm">Slurm</option><option value="files">仅文件传输</option></select></label>
 <label>服务器地址<input required name="host" placeholder="cluster.example.org"></label>
 <label>SSH 端口<input type="number" required name="port" value="22" min="1" max="65535"></label>
