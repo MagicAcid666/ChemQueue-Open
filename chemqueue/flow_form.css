@@ -1,0 +1,67 @@
+/* Optional batch scheduling and Gaussian sequence. */
+.b-dialog .bf-flow{margin-top:15px;border:1px solid var(--rule);border-radius:11px;overflow-wrap:anywhere;font-size:13px}
+.b-dialog #bFlow summary{display:flex;align-items:center;gap:9px;padding:12px 14px;cursor:pointer;list-style:none;background:var(--soft);border-radius:11px}
+.b-dialog #bFlow summary::-webkit-details-marker{display:none}
+.b-dialog #bFlow summary:focus-visible{outline:2px solid var(--blue);outline-offset:-1px}
+.b-dialog #bFlow summary .i{color:var(--blue);align-self:center}
+.b-dialog #bFlow[open] summary{border-radius:11px 11px 0 0}
+.b-dialog #bFlow[open] summary .i:last-child{transform:rotate(180deg)}
+.b-dialog #bFlowLabel{font-size:12px;margin-left:auto;color:var(--blue);text-align:right}
+.b-dialog .bf-panel{padding:12px 14px}
+.b-dialog .bf-panel+.bf-panel,.b-dialog #bFlow .bf-panel{border-top:1px solid var(--rule)}
+.b-dialog .bf-row,.b-dialog .bf-switch,.b-dialog .bf-policy-row,.b-dialog #bChosen>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.b-dialog .bf-row .btn{margin-left:auto}
+.b-dialog .bf-row input[type=search]{flex:1 1 195px;margin:0;height:34px}
+.b-dialog .bf-switch{cursor:pointer;display:inline-flex}
+.b-dialog .bf-flow input[type=checkbox]{accent-color:var(--blue);flex:none;width:16px;height:16px;margin:0;cursor:pointer}
+.b-dialog .bf-switch span,.b-dialog #bPolicyUser{color:var(--sub);font-size:12px}
+.b-dialog .bf-numbers{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(200px,1.6fr);margin-top:10px}
+.b-dialog .bf-routes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.b-dialog .bf-routes .field,.b-dialog .bf-numbers .field{display:block}
+.b-dialog .bf-prehead{margin-top:12px}
+.b-dialog #bChosen{display:flex;flex-wrap:wrap;gap:6px}
+.b-dialog #bChosen>div{border-radius:7px;padding:4px 6px;background:var(--soft);margin-top:6px;font-size:12px;max-width:100%}
+.b-dialog #bChosen>div>span:not(.tag){flex:1;min-width:70px}
+.b-dialog #bChosen .icon{width:23px;height:23px}
+.b-dialog #bChosen .icon svg{width:14px}
+.b-dialog #bPrePane,.b-dialog .bf-policy{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:10px}
+.b-dialog #bPreStatus:empty,.b-dialog #bPolicy:empty{display:none}
+.b-dialog #bPreRows,.b-dialog .bf-policy{max-height:204px;overflow:auto}
+.b-dialog .bf-pre{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.b-dialog .bf-pre small{color:var(--sub);display:block;font-size:12px}
+.b-dialog .bf-pre:has(input:checked){color:var(--blue)}
+.b-dialog .bf-pre:has(input:disabled){opacity:.6}
+.b-dialog .bf-policy-row{gap:4px 16px;padding:5px 0;font-size:12px;color:var(--sub)}
+.b-dialog .bf-policy-row+.bf-policy-row{border-top:1px solid var(--rule)}
+.b-dialog .bf-policy-row b{color:var(--ink)}
+.b-dialog .bf-path{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0;color:var(--sub)}
+.b-dialog .bf-path span{background:var(--lift);color:var(--blue);border-radius:6px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:6px 12px}
+.b-dialog .bf-path span b{font-size:11px;font-weight:500}
+.b-dialog #bFlowPreview{margin-bottom:10px;background:var(--soft)}
+.b-dialog #bFlowPreview .bf-panel>div{margin-top:7px}
+.b-dialog #bFlowPreview .tag{display:inline-flex;vertical-align:middle}
+.b-dialog #bFlowPreview .warn code{color:inherit}
+.b-dialog #bFlowPreview .bf-files{max-height:92px;overflow:auto}
+.b-dialog #bStageWrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px;align-items:center;margin:12px 0;font-size:13px;overflow-wrap:anywhere}
+.b-dialog #bStart{white-space:normal;height:auto;min-height:38px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:670px){
+ .b-dialog #bFlow summary,.b-dialog .bf-panel{padding:10px}
+ .b-dialog .bf-flow,.b-dialog .bf-switch,.b-dialog .bf-flow .btn.small{font-size:12px}
+ .b-dialog .bf-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .b-dialog .bf-numbers label:last-child{grid-column:1/-1}
+ .b-dialog .bf-routes,.b-dialog #bStageWrap{grid-template-columns:minmax(0,1fr);gap:6px}
+ .b-dialog .bf-path{gap:4px}
+ .b-dialog .bf-path span{padding:4px 7px;font-size:12px;gap:5px}
+ .b-dialog .bf-path .i{width:12px}
+}
+@media(max-width:430px){
+ .b-dialog #bFlow summary{display:grid;grid-template-columns:17px minmax(0,1fr) 17px;gap:3px 8px}
+ .b-dialog #bFlow summary .i:last-child{grid-column:3;grid-row:1/3}
+ .b-dialog #bFlowLabel{grid-column:2;text-align:left;margin:0}
+ .b-dialog .bf-switch span{width:100%;padding-left:24px}
+ .b-dialog .bf-pre{grid-template-columns:16px minmax(0,1fr);gap:3px 8px}
+ .b-dialog .bf-pre>small{grid-column:2}
+ .b-dialog .bf-path span{padding:4px}
+ .b-dialog .bf-path span b{display:none}
+}
+

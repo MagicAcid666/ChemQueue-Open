@@ -1,0 +1,31 @@
+.td-remove,.td-bin{color:var(--sub)}
+.td-remove:not(:disabled):hover,.td-bin:not(:disabled):hover{color:var(--red)}
+#tidyProject{font-size:13px;gap:5px}
+#tidyProject .i,#tidyJobs .i{width:15px;height:15px}
+.td-notice{display:grid;grid-template-columns:18px minmax(0,1fr) 30px;align-items:center;border-bottom:1px solid var(--rule);gap:5px}
+.td-notice:last-of-type{border-bottom:0}
+.td-notice .nline{border:none}
+.td-notice .notice-link{flex:none}
+.td-notice .nline>span:first-child{min-width:0}
+.td-notice .td-bin{width:30px;height:32px;border-radius:7px}
+.td-notice .td-bin:hover{background:var(--soft)}
+.td-footer label,.td-consent{display:flex;align-items:center;gap:7px;cursor:pointer}
+.td-footer input,.td-notice input,.td-consent input{flex:none;margin:0 1px;width:15px;height:15px;accent-color:var(--blue)}
+.notice-list .dlgfoot.td-footer{display:flex;align-items:center;flex-wrap:wrap;padding:13px 16px;gap:14px}
+.td-footer label{margin-right:auto}
+.td-dialog{width:min(530px,94vw)}
+#tdDetail{overflow-wrap:anywhere}
+#tdDetail p{margin:10px 0}
+.td-detail{line-height:1.65;background:var(--soft);padding:11px 14px;border-radius:9px;max-height:28vh;overflow:auto;word-break:break-word;font-size:13px}
+.td-detail>div+div{margin-top:9px}
+.td-detail small{display:block;color:var(--sub);font-size:12px}
+.td-warning{font-weight:600;color:var(--red)}
+.td-consent{font-weight:600;margin-top:15px}
+@media(max-width:520px){
+ .notice-list .dlgfoot.td-footer{font-size:12px;padding:12px 10px;gap:9px}
+ .notice-list .td-footer button{padding-inline:4px;font-size:12px}
+ .notice-list .dlgbody .td-notice .nline{padding:10px 5px}
+ .notice-list .dlgbody{padding-inline:10px}
+ .td-notice{gap:2px}
+ #tidyJobs{font-size:12px;padding-inline:5px}
+}

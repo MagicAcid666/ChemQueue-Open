@@ -1,0 +1,4 @@
+# Keep audited source, bundled resources and checksum inputs byte-identical on checkout.
+* -text
+*.png binary
+*.pdf binary

@@ -1,0 +1,37 @@
+.pack-box .row{flex-wrap:wrap}
+.pack-box b{font-weight:600}
+.pack-box small{font-size:12px;color:var(--sub)}
+.pack-box .note{margin:13px 0 0}
+.pack-overview b{font-size:17px;overflow-wrap:anywhere}
+.pack-choice{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
+.pack-choice label,.pack-unknown{display:flex;align-items:center;gap:8px;cursor:pointer}
+.pack-choice label{padding:12px 14px;border-radius:10px;border:1px solid var(--rule);background:var(--soft);font-size:14px}
+.pack-choice label:has(:checked){border-color:var(--blue);background:var(--lift);color:var(--blue)}
+.pack-unknown{font-size:13px;color:var(--sub)}
+#packSelected{margin-top:20px}
+#packList,#packRows{max-height:29vh;overflow:auto;scrollbar-width:thin;overflow-wrap:anywhere;margin:10px 0 16px}
+#packList>div,#packRows>div{display:grid;align-items:center;border-top:1px solid var(--rule);gap:10px;padding:10px 4px;font-size:13px}
+#packList>div{grid-template-columns:84px minmax(0,1fr) minmax(0,32%)}
+#packRows>div{grid-template-columns:minmax(0,35%) minmax(0,1fr) auto}
+#packList .tag{justify-self:start}
+#packList small{text-align:right}
+#packRows small{display:block;margin-top:3px}
+.pack-path{display:flex;gap:9px;align-items:center;border-radius:9px;padding:10px 13px;color:var(--blue);background:var(--soft)}
+.pack-path input{margin:0;padding:0;border:none;color:var(--ink);font-size:13px;min-width:0;flex:1;background:transparent}
+#packLast{margin-right:auto}
+#packProgress .track{height:7px;margin-top:13px}
+#packProgress .track span{background:var(--blue)}
+#packCurrent{margin:8px 0 14px;overflow-wrap:anywhere}
+#packSummary{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--sub);margin:14px 0}
+#packSummary b{font-size:16px;color:var(--ink)}
+#packSummary .failure{color:var(--red)}
+@media(max-width:540px){
+ .pack-choice{gap:7px}
+ .pack-choice label{font-size:12px;padding:8px 2px;flex-direction:column;gap:6px;justify-content:center}
+ #packList>div{grid-template-columns:75px minmax(0,1fr) minmax(0,30%);gap:5px}
+ #packRows>div{grid-template-columns:minmax(0,1fr) auto}
+ #packRows>div>span:nth-child(2){grid-column:1/-1;grid-row:2}
+ .pack-box .dlgfoot{gap:7px}
+ #packLast{font-size:12px}
+}
+

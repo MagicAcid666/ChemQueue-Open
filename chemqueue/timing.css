@@ -1,0 +1,81 @@
+dialog.timing-view{width:min(940px,96vw)}
+#timingFromSlots{margin-right:auto}
+#trends .title .right{flex-wrap:wrap}
+.timing-view .dlghead{padding-block:13px}
+.timing-view .dlgbody{padding-block:17px}
+.timing-view .dlgfoot{padding-block:12px;align-items:center}
+#timingRefresh{margin-right:auto}
+.timing-filters{display:grid;grid-template-columns:125px 175px minmax(0,1fr);gap:12px;color:var(--sub);font-size:13px}
+.timing-filters label{min-width:0}
+.timing-filters select{display:block;margin:4px 0 0;color:var(--ink);height:35px;font-weight:550;text-overflow:ellipsis}
+#timingSelection{display:none;color:var(--sub);margin-top:7px;font-size:12px;overflow-wrap:anywhere}
+#timingAdvice{margin:15px 0;display:flex;gap:9px;padding:11px 14px;background:var(--soft);color:var(--sub);border-radius:10px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+#timingAdvice .i{margin-top:2px}
+#timingAdvice strong{color:var(--ink);margin-right:12px}
+#timingAdvice.timing-positive{background:var(--lift)}
+#timingAdvice.timing-positive :is(strong,.i){color:var(--blue)}
+#timingCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+.timing-server{--accent:var(--blue);border:1px solid var(--rule);border-radius:13px;overflow:hidden}
+.timing-server:nth-child(even){--accent:#4c68ac}
+.dark .timing-server:nth-child(even){--accent:#a5befb}
+.timing-host,.timing-meta{display:flex;align-items:center;gap:3px 8px;flex-wrap:wrap;color:var(--sub);font-size:12px}
+.timing-host{padding:11px 14px;border-bottom:1px solid var(--rule)}
+.timing-host b{order:-1;color:var(--accent);font-size:18px;line-height:1.25}
+.timing-host .tag{font-size:14px;color:var(--ink);font-weight:600}
+.timing-host .tag::before{display:none}
+.timing-host span:last-child,.timing-meta span{margin-left:auto}
+.timing-sample+.timing-sample{border-top:1px solid var(--rule)}
+.timing-meta{padding:10px 14px}
+.timing-meta b{font-size:13px;color:var(--ink);font-weight:600}
+.timing-sample table{white-space:normal;table-layout:fixed;font-size:13px}
+.timing-sample :is(td,th){border-color:var(--rule);height:32px;text-align:right;padding:4px 6px;overflow-wrap:anywhere}
+.timing-sample th{font-size:12px;color:var(--sub)}
+.timing-sample th:first-child{width:26%;text-align:left;padding-left:14px}
+.timing-sample thead th:nth-child(2){width:13%}
+.timing-sample thead th:nth-child(3){width:23%}
+.timing-sample :is(td,th):last-child{padding-right:14px}
+.timing-sample tbody th{background:transparent;border-top:1px solid var(--rule);color:var(--ink);font-size:13px}
+.timing-sample td{color:var(--sub);font-size:12px}
+.timing-sample td:nth-child(3){position:relative;color:var(--ink);font-size:13px}
+.timing-sample td b{font-weight:600}
+.timing-sample td i{position:absolute;inset:auto 3px 2px 7px;border-radius:3px;height:3px;background:linear-gradient(to right,var(--accent) var(--portion),var(--rule) var(--portion));opacity:.7}
+.timing-sample [data-metric=total] :is(th,b){font-weight:650;color:var(--accent)}
+.timing-test,.timing-none{font-size:12px;line-height:1.65;color:var(--sub);background:var(--soft);padding:9px 14px}
+.timing-none{text-align:center;padding-block:24px}
+.timing-caption,.timing-notes{font-size:13px;color:var(--sub);line-height:1.65;margin-top:12px}
+.timing-notes{margin-top:5px}
+.timing-notes summary{cursor:pointer;color:var(--blue);font-weight:550;width:fit-content}
+.timing-notes p{margin:7px 0 0}
+@media(max-width:845px){
+ #timingSelection{display:block}
+ .timing-sample :is(th,td){padding-inline:4px}
+ .timing-sample th:first-child{padding-left:9px}
+ .timing-sample :is(td,th):last-child{padding-right:9px}
+ .timing-host,.timing-meta,.timing-test{padding-inline:10px}
+ .timing-filters{grid-template-columns:106px 148px minmax(0,1fr)}
+}
+@media(max-width:570px){
+ #trends .title .right{flex-basis:100%;justify-content:space-between;gap:7px}
+ #trends .title .btn{padding-inline:7px}
+}
+@media(max-width:360px){
+ #trends .title .right{display:grid;grid-template-columns:1fr 1fr}
+ #timingFromTrends{grid-column:1/-1}
+}
+@media(max-width:740px){
+ #timingCards{grid-template-columns:minmax(0,1fr)}
+ .timing-filters{grid-template-columns:2fr 3fr;gap:8px}
+ .timing-filters label:last-child{grid-column:1/-1}
+ .timing-view .dlgbody{padding:12px}
+ #timingAdvice{margin-block:12px}
+}
+@media(max-width:400px){
+ .timing-view .dlgfoot{padding-inline:12px;gap:7px}
+ .timing-view .dlgfoot .btn{padding-inline:8px}
+ .timing-filters .field{padding-inline:6px}
+ .timing-sample :is(th,td){padding-inline:3px}
+ .timing-sample th:first-child{padding-left:6px}
+ .timing-sample :is(th,td):last-child{padding-right:6px}
+ .timing-sample tbody th,.timing-sample td:nth-child(3){font-size:12px}
+ .timing-sample td:last-child{word-break:keep-all;overflow-wrap:anywhere}
+}

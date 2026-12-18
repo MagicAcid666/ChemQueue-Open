@@ -1,0 +1,35 @@
+.cfv{container-type:inline-size;min-width:0;font-size:12px;line-height:1.5}
+.cfv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cfv-pane{background:radial-gradient(ellipse at center,#fff,transparent),var(--soft);min-width:0;overflow:hidden;border:1px solid var(--rule);border-radius:12px}
+.dark .cfv-pane{background:radial-gradient(ellipse at center,#86ddd311,transparent),var(--soft)}
+.cfv-txt,.cfv-tools,.cfv-tools label{display:flex;align-items:center;gap:8px}
+.cfv-txt{margin:9px 10px 0;min-width:0;color:var(--ink);font-weight:600}
+.cfv-txt b{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:21px;padding:0 6px;flex:none;border-radius:6px;color:white;background:#087c81}
+.cfv-txt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfv-pane[data-cfv-pane="2"] b{background:#b45812}
+.cfv-pane[data-cfv-pane="1"] b{color:var(--ink);background:var(--rule)}
+.cfv-pane[data-cfv-pane="1"] span{font-weight:400;color:var(--sub)}
+.cfv-txt i{display:inline-block;background:#0096ca;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.cfv-txt i+i{background:#ff6a37}
+.cfv-pane canvas{display:block;width:100%;height:clamp(154px,23vh,222px);cursor:grab;touch-action:none;outline-offset:-2px}
+.cfv-pane canvas:focus-visible{outline:2px solid var(--blue);border-radius:8px}
+.cfv-pane canvas:active{cursor:grabbing}
+.cfv-tools{flex-wrap:wrap;gap:7px 13px;color:var(--sub);margin-top:8px}
+.cfv-tools label{cursor:pointer;gap:6px}
+.cfv-tools input{margin:0;width:15px;height:15px;accent-color:var(--blue)}
+.cfv-style,.cfv-tabs{display:inline-flex;gap:2px;background:var(--soft);padding:3px;border-radius:8px}
+.cfv-tabs{display:none;margin-bottom:7px}
+.cfv-style button,.cfv-tabs button{padding:4px 10px;border-radius:6px;color:var(--sub)}
+.cfv .cfv-style button[aria-pressed="true"],.cfv .cfv-tabs button[aria-pressed="true"]{color:white;background:#077f79}
+.cfv-value{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
+.cfv-tools button[data-cfv-reset]{margin-left:auto;color:var(--blue)}
+@container(max-width:680px){
+ .cfv-grid{grid-template-columns:minmax(0,1fr)}
+ .cfv-tabs{display:flex}
+ .cfv-tabs button{flex:1}
+ .cfv[data-show="0"] [data-cfv-pane]:not([data-cfv-pane="0"]),.cfv[data-show="1"] [data-cfv-pane]:not([data-cfv-pane="1"]),.cfv[data-show="2"] [data-cfv-pane]:not([data-cfv-pane="2"]){display:none}
+ .cfv-help{display:none}
+ .cfv-tools{gap:5px 9px}
+ .cfv .cfv-style button{padding:4px 7px}
+}
+

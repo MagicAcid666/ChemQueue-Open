@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f8f7;color:#173937;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header,main{max-width:1000px;margin:auto;padding:20px}
+header,.actions{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #d4e5e0}strong{font-size:21px;letter-spacing:-.5px}em{color:#008574;font-style:normal}
+h1,h2,p{margin:0 0 10px}h1{font-size:25px}h2{grid-column:1/-1;font-size:18px}p,.note,small{color:#52706e}
+.layout,form,fieldset{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.layout{grid-template-columns:240px minmax(0,1fr);align-items:start;margin-top:20px}
+form,aside{padding:22px;border:1px solid #d8e6e3;border-radius:16px;background:white;box-shadow:0 3px 9px #23463708}
+aside{padding:12px}aside button{width:100%;overflow-wrap:anywhere;text-align:left}
+#sites button{margin-top:8px;border-color:transparent}#sites button.on,#sites button:hover{background:#e7f6f2}
+small{display:block;font-weight:400}
+input,select,button{font:inherit;color:inherit;border:1px solid #cdddd9;border-radius:8px;padding:9px 12px;background:white}
+input,select{width:100%;margin-top:5px}input[type=checkbox]{width:auto;accent-color:teal;margin:0 6px 0 0}
+button{cursor:pointer;font-weight:600;color:#00776c}button:hover{border-color:#008576}
+button:disabled{opacity:.5;cursor:default}
+#enter,#save{color:white;background:#007b71;margin-left:auto}#remove{color:#b3343e}
+fieldset,.full{grid-column:1/-1}fieldset{border:0;border-top:1px solid #e3ebe8;padding:10px 0 0;margin:0;min-width:0}
+legend{padding:0 8px 0 0;font-weight:600}.note,#message{padding:12px;background:#eff8f6;border-radius:9px;font-size:13px}
+#message:not(:empty){position:sticky;bottom:12px;box-shadow:0 4px 14px #274c4730;border:1px solid #b7dfd7}
+#message:empty,[hidden]{display:none}#message.error{color:#a72b33;background:#fff4f4}
+@media(max-width:720px){.layout{grid-template-columns:1fr}main{padding:12px}form{padding:15px}}
+@media(max-width:480px){form,fieldset{grid-template-columns:1fr}}
+
+.site{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center}
+.site button{padding:8px}#sites{max-height:50vh;overflow:auto}
+#scopeCount,#selectNote{font-size:13px;margin:14px 4px 6px;color:#52706e}
+#applySites{text-align:center}

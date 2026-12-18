@@ -1,0 +1,37 @@
+ChemQueue Open  |  Windows 64 位免安装版
+
+Windows 包使用与转发条件　使用或转发前请阅读并同意包内 _internal/notices/Python.txt 的 Windows 二进制分发条款。仅对其中的 Microsoft 可再分发代码，须保留权利声明，限在 Microsoft 允许的平台使用，不得暗示 Microsoft 背书或用于恶意、欺骗、违法程序。再分发时须要求下游遵守同等保护条款。不同意请勿使用或转发该 Windows 包。这些条件不改变 ChemQueue 原创源码的 MIT 许可。
+
+一、第一次打开
+请先把整个 ZIP 解压到本机文件夹，再双击 ChemQueue.exe。请保留同级的 _internal 文件夹。
+程序自带 Python 和计算分析依赖。建议使用 Windows 10 或 11 x64，并保留 Microsoft Edge。
+想先体验离线示例，可以在解压目录打开 PowerShell，运行 .\ChemQueue.exe --demo
+示例中的服务器和计算记录均为虚构内容。
+
+二、连接自己的服务器
+1. 向集群管理员确认 SSH 地址、端口、账号、主机密钥指纹和调度系统。
+2. 在本机终端首次用 SSH 连接时，通过可信渠道核对指纹，确认一致后再保存主机密钥。
+3. 在服务器设置中添加连接，选择 PBS、Slurm 或仅文件模式。密码在控制台连接时输入。
+4. 勾选要使用的服务器，应用选择后进入控制台。已运行的面板需完全退出并重启才能加载新的选择。
+5. 默认不自动登录。密钥登录依赖本机 OpenSSH 客户端。远端登录节点需有 Bash 和 Python。
+6. 共享账号请设置「只监控指定文件夹」。提交前核对站点要求，Slurm 适配器目前经过模拟测试。
+
+三、退出与更新
+关闭面板窗口后程序可能继续在系统托盘运行。右键 ChemQueue Open 托盘图标可完全退出。
+本地待投递批次和传输需要保持运行。请先处理完毕再退出。
+更新时请解压到新目录，退出原程序后再打开新版。已启用开机启动时，移动目录前先关闭此设置。
+Gaussian、ES、TSFlow、Multiwfn 和 VMD 等外部工具请自行安装和配置。
+
+四、隐私
+配置、历史和默认下载文件位于 %LOCALAPPDATA%\ChemQueueOpen，和免安装程序目录分开。
+可选的已保存密码由 Windows 凭据管理器保管。若要移除，请先在连接窗口删除保存的密码。
+分享时只转发收到的原始 ZIP。不要分享本机数据目录、密钥、面板链接或研究文件。
+第三方许可与补充文档见 _internal\notices 和 _internal 中的 LICENSE 文件。
+
+五、可选软件与来源
+ChemQueue Open 是独立项目，不代表下列项目或其作者。请自行安装原版。本包不含这些软件、修改版及模型权重。
+TSFlow　https://github.com/wxyhgk/TSFlow
+将 CHEMQUEUE_OPEN_TSFLOW 设为原版根目录绝对路径，按上游说明启动本机后端后重新连接。
+Ester Studio　https://github.com/Ahey1/Ester-Studio
+将 CHEMQUEUE_OPEN_ESTER 设为原版 Ester-Studio.exe 的绝对路径。
+设置后重启面板。许可及论文引用要求请查阅 THIRD_PARTY_NOTICES.md 和对应版本的许可。

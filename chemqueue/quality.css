@@ -1,0 +1,43 @@
+dialog.qc-dialog{width:min(1120px,96vw);max-width:96vw;max-height:93vh}
+.qc-dialog .dlgbody{padding-top:16px}
+.qc-heading,.qc-heading label{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.qc-heading{gap:12px 22px}
+.qc-heading label{font-size:13px;color:var(--sub)}
+.qc-heading .field{width:auto;min-width:115px;margin:0;height:34px;color:var(--ink)}
+#qcRead{margin-left:auto}
+#qcSummary{margin:18px 0 3px;font-weight:620}
+#qcConditions,.qc-help{color:var(--sub);font-size:13px}
+#qcRows{max-height:49vh;overflow:auto;border-radius:12px;border:1px solid var(--rule);margin:15px 0;scrollbar-width:thin}
+#qcRows table{border-collapse:separate;border-spacing:0;font-size:13px}
+#qcRows :is(td,th){padding:10px 13px}
+#qcRows th{position:sticky;top:0;z-index:1}
+#qcRows small{display:block;color:var(--sub);font-size:12px;margin-top:4px;white-space:normal;overflow-wrap:anywhere}
+#qcRows .qc-job td:first-child b{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+#qcRows .qc-job td:nth-child(5){width:33%;min-width:170px;white-space:normal;overflow-wrap:anywhere}
+#qcRows .qc-job:hover{background:var(--soft)}
+#qcRows .qc-evidence td{background:var(--soft);white-space:normal;overflow-wrap:anywhere;padding:12px 16px}
+#qcRows .qc-evidence .field{height:28px}
+#qcRows p{margin:7px 0}
+#qcRows>p{padding:12px}
+#qcRows dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+#qcRows dt{color:var(--sub);font-size:12px}
+#qcRows dd{margin:2px 0 0}
+#qcRows .qc-warn,.qc-issue{color:var(--red)}
+.qc-issue,.qc-pending,.qc-clear{font-weight:620}
+.qc-pending{color:var(--sub)}
+.qc-clear,.qc-help summary{color:var(--blue)}
+.qc-help summary{cursor:pointer;width:fit-content}
+@media(max-width:840px){
+ .qc-heading{gap:9px}
+ #qcRead{margin:0}
+ #qcRows{max-height:none;border:0;border-radius:0}
+ #qcRows table,#qcRows tbody{display:block}
+ #qcRows thead{display:none}
+ #qcRows .qc-job{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding:10px;border:1px solid var(--rule);border-radius:10px}
+ #qcRows .qc-evidence{display:block}
+ #qcRows tr.qc-job td,#qcRows tr.qc-job td:nth-child(5){display:block;min-width:0;width:auto;height:auto;white-space:normal;overflow-wrap:anywhere;padding:0;border:0}
+ #qcRows tr.qc-job td:first-child b{max-width:none;white-space:normal}
+ #qcRows .qc-job td:nth-child(4)::before{content:'⟨S²⟩ '}
+ #qcRows .qc-job td:last-child{text-align:right}
+ #qcRows .qc-evidence td{display:block;height:auto}
+}

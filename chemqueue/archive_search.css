@@ -1,0 +1,45 @@
+/* Local archive search shares the archive toolbar and preserves narrow dialogs. */
+#archive .archiveTools{gap:9px}
+#archive .archiveTools .search{flex:1 1 205px;width:auto}
+#archive .archiveTools .btn{height:35px}
+#arToggle[aria-expanded="true"]{background:var(--lift);border-color:var(--blue);color:var(--blue)}
+#arToggle .i{width:15px}
+#arFields{padding:15px 21px 12px;display:grid;gap:12px 14px;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-top:1px solid var(--rule)}
+#arFields label{color:var(--sub);font-size:12px;font-weight:550;min-width:0}
+#arFields .field{font-size:13px;display:block;height:35px;margin:5px 0 0;color:var(--ink);font-weight:400;min-width:0;width:100%}
+#arFields input::placeholder{color:var(--muted)}
+.dark #arFields input[type=date]{color-scheme:dark}
+.ar-help{grid-column:1/-1;color:var(--sub);font-size:12px;line-height:1.5}
+#arSummary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 21px;border-top:1px solid var(--rule);font-size:12px}
+#arCount{color:var(--blue);font-weight:600}
+#arCount.ar-warn{color:var(--red)}
+#arChips{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+#arClear{margin-left:auto;font-size:12px}
+.ar-chip{background:var(--lift);color:var(--blue);border-radius:6px;padding:5px 8px;max-width:100%;gap:5px}
+.ar-chip span{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar-chip .i{width:12px;height:12px}
+.ar-hit{font-size:11px;max-width:218px;white-space:normal;overflow-wrap:anywhere;margin-block:5px 7px;color:var(--sub)}
+.ar-hit summary{cursor:pointer;color:var(--blue);font-weight:550;line-height:1.5}
+.ar-hit div{padding-block:3px;line-height:1.5}
+.ar-hit strong{font-weight:550;color:var(--ink);margin-right:2px}
+.ar-restored{display:inline-block;color:var(--sub);background:var(--soft);border-radius:5px;border:1px solid var(--rule);font-size:11px;margin:5px 4px 5px 0;padding:2px 5px}
+#archiveTable td:nth-child(2){padding-block:6px}
+@media(max-width:1120px){
+ #archive .archiveTools .search{flex-basis:100%}
+}
+@media(max-width:730px){
+ #archive .archiveTools,#arFields,#arSummary{padding:11px 12px}
+ #arFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #archive .archiveTools .btn{padding:0 8px}
+ #archive .archiveTools .filter svg:last-child{right:8px}
+ #archive .archiveTools{gap:8px}
+}
+@media(max-width:480px){
+ #archive .archiveTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #archive .archiveTools .search{grid-column:1/-1}
+ #archive .archiveTools .filter select{width:100%}
+ #archive .archiveTools .right{margin-left:0}
+ #arFields label{grid-column:1/-1}
+ #arChips{width:100%}
+ #arToggle .i{display:none}
+}

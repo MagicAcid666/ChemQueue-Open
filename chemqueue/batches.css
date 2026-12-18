@@ -1,0 +1,20 @@
+/* Submission history and duplicate warnings. */
+.b-duplicates>div{max-height:105px;overflow:auto;line-height:1.85;margin:5px 0}
+.b-duplicates .tag,.bh-row .tag,.b-dialog .note .tag{display:inline-flex}
+.b-history .row{flex-wrap:wrap;overflow-wrap:anywhere}
+.b-history .b-hint{overflow-wrap:anywhere}
+.bh-row{width:100%;display:flex;gap:12px;align-items:center;font-size:13px;white-space:normal;text-align:left;padding:14px 4px;border-bottom:1px solid var(--rule)}
+.bh-row>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.bh-row small{font-size:12px;color:var(--sub);display:block;margin-top:4px}
+button.bh-row:hover{background:var(--soft)}
+.bh-counts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:end;max-width:53%;overflow-wrap:anywhere}
+.bh-counts b{color:var(--blue)}
+.bh-counts .link{white-space:normal;text-align:right}
+#bhList,#bhBack{margin-right:auto}
+@media(max-width:670px){
+ .bh-row{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+ .bh-row>.i{display:none}
+ .bh-counts{max-width:none;justify-content:flex-start}
+ .bh-counts .link{text-align:left}
+ .b-history .dlgfoot{gap:7px}
+}

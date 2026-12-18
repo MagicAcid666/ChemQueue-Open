@@ -1,0 +1,66 @@
+#openWavePath{margin-left:auto}
+dialog.wp-dialog{width:min(1000px,96vw);max-width:96vw}
+#wpRoot{font-size:13px;line-height:1.6;overflow-wrap:anywhere;min-width:0}
+#wpRoot[aria-busy]{opacity:.72;pointer-events:none}
+#wpRoot h3{font-size:14px;margin:14px 0 6px}
+#wpRoot .note{font-size:12px;margin:10px 0}
+#wpFoot{font-size:12px;margin-right:auto}
+.wp-row,.wp-tools,.wp-file,.wp-ack,.wp-link label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.wp-row{justify-content:space-between;margin:6px 0}
+.wp-end{justify-content:flex-end;margin-top:16px}
+.wp-grid,.wp-selection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 6px}
+.wp-selection{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 6px}
+.wp-grid label,.wp-selection label{color:var(--sub);font-size:12px}
+.wp-grid .field,.wp-selection .field{width:100%;margin-top:5px;color:var(--ink)}
+.wp-pick,.wp-tile,.wp-link,.wp-progress{border:1px solid var(--rule);border-radius:13px;min-width:0;background:var(--soft);overflow:hidden}
+.wp-link,.wp-progress{padding:16px;margin-top:16px}
+.wp-progress{text-align:center;padding:36px 10px}
+.wp-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:16px 18px;text-align:left;gap:3px 12px;color:var(--blue);white-space:normal}
+.wp-pick:hover{border-color:var(--blue)}
+.wp-pick b,.wp-pick small{grid-column:1/-1;word-break:break-word;overflow-wrap:anywhere}
+.wp-pick b{font-size:15px;margin-top:12px;color:var(--ink)}
+.wp-pick small,.wp-caption,.wp-info,.wp-caution{font-size:12px;color:var(--sub)}
+.wp-file{padding:10px 13px 0;flex-wrap:nowrap}
+.wp-file strong{background:var(--blue);color:white;text-align:center;min-width:34px;font-size:12px;border-radius:6px;padding:2px 5px}
+.wp-file b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.wp-file button{margin-left:auto;font-size:11px}
+.wp-tile canvas{display:block;touch-action:none;cursor:grab;width:100%;height:clamp(142px,21vh,222px)}
+.wp-tile canvas:active{cursor:grabbing}
+.wp-value{text-align:center;font-variant-numeric:tabular-nums;font-size:13px;color:var(--blue);padding:5px 5px 10px;font-weight:600}
+.wp-caption{margin:1px 0 10px}
+#wpStyles{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border-radius:9px}
+#wpStyles button{padding:4px 10px;border-radius:7px;color:var(--sub)}
+#wpStyles button[aria-pressed=true]{background:var(--blue);color:white}
+.wp-hint{background:var(--soft);border-radius:8px;padding:8px 12px;color:var(--blue);margin-bottom:10px}
+.wp-caution{padding:8px 12px;background:#e8a12f18;border-left:3px solid #cf9331}
+.wp-ack input{accent-color:var(--blue);width:16px;height:16px}
+.wp-info{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
+.wp-info summary{cursor:pointer;color:var(--blue)}
+.wp-info code{display:block;font-size:11px}
+.wp-info>div{padding:8px 0}
+.wp-scroll{overflow:auto;max-width:100%;max-height:390px;border:1px solid var(--rule);border-radius:12px}
+.wp-scroll table{table-layout:auto;width:100%;min-width:590px;border-collapse:collapse;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.wp-scroll tr{cursor:pointer}
+.wp-scroll th,.wp-scroll td{padding:6px 11px;border-bottom:1px solid var(--rule);font-size:13px;text-align:right}
+.wp-scroll thead th{background:var(--soft);color:var(--sub);font-size:12px;cursor:auto}
+.wp-scroll tbody tr:last-child>*{border-bottom:0}
+.wp-scroll th:first-child{text-align:left}
+.wp-scroll tbody tr:hover,.wp-scroll tr.is-active{background:#08b69612}
+.wp-scroll .is-active th{box-shadow:inset 3px 0 var(--blue)}
+.wp-scroll tr.is-active td:last-child{font-weight:bold;color:var(--blue)}
+.wp-mini{display:block;width:64px;margin-left:auto;color:var(--blue)}
+#wpMO{margin:15px 0}
+#wpRoot [hidden]{display:none!important}
+@media(max-width:670px){
+  .wp-grid,.wp-selection{grid-template-columns:1fr;gap:8px}
+  .wp-tile canvas{height:142px}
+  .wp-value{padding-bottom:6px}
+  .wp-file{padding-top:5px}
+  .wp-pick{padding:10px}
+  .wp-pick b{margin:0}
+  .wp-link .field{min-width:0;width:150px}
+  #wpFoot{display:none}
+  #wpRoot .wp-tools{gap:5px}
+  .wp-scroll td,.wp-scroll th{padding:6px}
+  #openWavePath{margin-left:0}
+}

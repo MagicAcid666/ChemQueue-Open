@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服务器设置 · ChemQueue Open</title><link rel="stylesheet" href="/setup.css"><script defer src="/setup.js"></script></head>
+<body><header><strong>ChemQueue <em>Open</em></strong><button type="button" id="enter" disabled>进入控制台 →</button></header>
+<main><h1>服务器设置</h1>
+<p id="hint">连接信息仅保存在这台电脑上。可添加 1–32 台服务器，按需勾选启用。</p>
+<div class="layout"><aside><button type="button" id="add">＋ 添加服务器</button><div id="scopeCount" aria-live="polite"></div><div id="sites"></div>
+<p id="selectNote">勾选要在控制台显示的服务器。关闭勾选后保留配置和历史。</p>
+<button type="button" id="applySites" disabled>应用选择</button></aside>
+<form id="profile" autocomplete="off">
+<h2 id="title">新连接</h2>
+<label>连接别名<input required name="id" maxlength="24" placeholder="例如 ClusterA" pattern="[A-Za-z][A-Za-z0-9_\-]{0,23}"></label>
+<label>调度系统<select name="scheduler"><option value="pbs">PBS / Torque</option><option value="slurm">Slurm</option><option value="files">仅文件传输</option></select></label>
+<label>服务器地址<input required name="host" placeholder="cluster.example.org"></label>
+<label>SSH 端口<input type="number" required name="port" value="22" min="1" max="65535"></label>
+<label>登录用户名<input required name="username" placeholder="服务器上的用户名"></label>
+<label>登录方式<select name="authMode"><option value="key">本机 SSH 密钥</option><option value="keyBuiltin">内置 SSH 密钥</option><option value="password">账号密码</option></select></label>
+<label class="full" id="path">私钥文件路径（可选）<input name="keyFile" placeholder="本机绝对路径，留空使用默认 SSH 密钥"></label>
+<fieldset><legend>默认提交参数</legend>
+<label>核数<input name="cores" type="number" min="1" max="1024" required value="4"></label>
+<label>内存（GB）<input name="memory" type="number" min="1" max="8192" required value="4"></label>
+<label>队列 / 分区<input name="queue" placeholder="默认队列"></label>
+<label>Gaussian 命令<input name="executable" required value="g16"></label></fieldset>
+<label class="full auto"><input type="checkbox" name="legacyHostRSA">兼容旧式 RSA 主机签名（仅此服务器）</label>
+<div class="full note">默认关闭。仅当管理员确认服务器只支持 ssh-rsa（SHA-1），且本机已核对并保存对应 RSA 主机公钥时启用。升级服务器后请关闭。</div>
+<label class="full auto"><input type="checkbox" name="autoConnect">下次启动时自动连接</label>
+<div class="full note">首次连接前，请在本机 SSH 中与管理员核对服务器指纹并写入 known_hosts。终端能直连但本机 SSH 超时时，可选「内置 SSH 密钥」复用连接。两种密钥模式都需填写真实主机与端口，不解析 SSH 别名或跳板。密码在控制台登录时输入。密码自动连接需要单独勾选保存到 Windows 凭据管理器。</div>
+<div class="full actions"><button id="remove" type="button" hidden>移除连接</button><button type="submit" id="save">保存连接</button></div>
+</form></div><div id="message" role="status"></div></main></body></html>

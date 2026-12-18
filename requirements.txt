@@ -1,0 +1,5 @@
+paramiko==5.1.0
+psutil>=5.9
+numpy>=1.24
+scipy>=1.10
+pywin32>=306; sys_platform == "win32"

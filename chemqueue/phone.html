@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChemQueue Open · 只读</title>
+<style>*{box-sizing:border-box}body{background:#f1f5fa;color:#182942;font:14px/1.6 system-ui,sans-serif;max-width:640px;margin:22px auto;padding:0 15px}h1{font-size:22px}i{font-style:normal;color:#3265e6}small{font-weight:400;color:#657794;float:right}article{background:white;border-radius:14px;padding:16px;margin-bottom:16px}h2{font-size:17px;margin:0}b{color:#098868}p{color:#536481}table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}td,th{border-top:1px solid #eaf0f5;padding:8px 0}th{color:#677994}em{color:#c34c36;font-style:normal}</style>
+<h1><i>Chem</i>Queue Open <small>只读状态</small></h1><main>正在连接…</main>
+<script>
+let key=location.hash.slice(1);history.replaceState(null,'','/');
+sessionStorage.removeItem('chemqueueOpenView');
+const main=document.querySelector('main'),names={running:'运行',queued:'排队',held:'挂起',normal:'正常结束',error:'异常',stall:'日志停滞',oscillating:'能量振荡',exiting:'退出',completed:'完成'};
+function clean(x){return String(x??'—').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function clock(time){return new Date(time*1000).toLocaleTimeString('zh-CN')}
+async function refresh(){
+try{
+ if(!key){main.textContent='请重新扫描电脑上的二维码。';return}
+ const r=await fetch('/read',{headers:{'X-View':key},redirect:'error',cache:'no-store'});
+ if(!r.ok){if(r.status===403)key='';throw Error()}
+ const data=await r.json();main.innerHTML=data.map(s=>'<article><h2>'+clean(s.account)+'<small>'+'队列 '+clock(s.observed)+'</small></h2>'+(Date.now()/1000-s.observed>240?'<em>队列快照超过 4 分钟，请检查电脑端连接</em>':'')+'<p>总任务 '+s.jobs.length+'　空闲 <b>'+clean(s.free)+'</b> 核　单节点最多 '+clean(s.max)+' 核'+(s.nodesObserved?'　节点 '+clock(s.nodesObserved):'')+'</p><table><tr><th>编号</th><th>状态</th><th>核数</th><th>运行时长</th></tr>'+s.jobs.map(j=>'<tr><td>'+clean(j.id)+'</td><td>'+(names[j.flag]||names[j.state]||'其他')+'</td><td>'+clean(j.cores)+'</td><td>'+clean(j.elapsed)+'</td></tr>').join('')+'</table></article>').join('')||'当前没有可用的服务器快照。';
+}catch{main.textContent='连接中断或链接已失效，请检查网络及电脑端共享状态。'}}
+window.addEventListener('pagehide',()=>{key='';main.textContent='请重新扫码。'});
+refresh();setInterval(refresh,30000)
+</script></html>

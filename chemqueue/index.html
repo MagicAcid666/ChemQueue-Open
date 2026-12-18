@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ChemQueue Open · 计算任务</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23295ee5'/%3E%3Cpath d='M8 12l10-5 10 5-10 5zM8 18l10 5 10-5M8 24l10 5 10-5' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dashboard.css">
+<script defer src="/dashboard.js"></script>
+</head>
+<body class="sidebar-ui">
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#295ee5"/><path d="M8 12l10-5 10 5-10 5zM8 18l10 5 10-5M8 24l10 5 10-5" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>ChemQueue <small>Open</small></span></div>
+  <nav><button data-tab="home" class="on"><i data-i="LayoutDashboard"></i>控制台</button><button data-tab="tools"><i data-i="FlaskConical"></i>本地计算</button><button data-tab="archive"><i data-i="Layers"></i>项目与结果</button><button data-tab="trends"><i data-i="ChartSpline"></i>资源趋势</button><button data-tab="files"><i data-i="FolderOpen"></i>远程文件</button><button data-tab="history"><i data-i="History"></i>操作记录</button><button id="setupNav" data-do="setup" hidden><i data-i="Settings2"></i>服务器设置</button></nav>
+  <div class="right top-actions"><span id="demo" hidden>离线演示</span><button class="icon" id="bell" title="通知中心"><i data-i="Bell"></i><b hidden id="unread"></b></button><button class="icon" id="theme" title="切换深色模式"><i data-i="Moon"></i></button><button class="icon" id="options" title="设置与手机查看"><i data-i="Settings"></i></button><span class="sep"></span><button data-do="quit" class="icon" title="退出程序" aria-label="退出程序"><i data-i="Power"></i></button></div>
+</div></header>
+<main class="wrap">
+<div id="banner" hidden></div>
+<section id="home">
+<div class="title"><h1>任务总览</h1><span class="stamp" id="stamp"></span><div class="right"><label class="auto"><i data-i="Timer"></i><select aria-label="自动刷新" id="period"><option value="30">每 30 秒刷新</option><option value="60" selected>每 60 秒刷新</option><option value="180">每 3 分钟刷新</option><option value="0">手动刷新</option></select><i data-i="ChevronDown"></i></label><button class="btn" id="reload" data-do="reload"><i data-i="RefreshCw"></i>刷新</button><button class="btn" id="estimateSlots" disabled title="按单个任务的资源需求比较服务器"><i data-i="Chip"></i>资源试算</button><button class="btn" id="upload"><i data-i="Upload"></i>批量提交</button><button class="btn primary" data-do="new"><i data-i="Plus"></i>提交任务</button></div></div>
+  <div class="cards" id="cards"></div>
+  <button type="button" hidden id="dpOverview"><i data-i="Workflow"></i><b>并发调度</b><span aria-live="polite"></span><strong>查看调度</strong></button>
+  <div class="panel queue">
+    <div class="tools"><div class="queue-scope"><div id="scope" class="tabs"></div><button id="starFilter" aria-pressed="false" title="只看当前账号范围内的星标任务"><i data-i="Star"></i><span>星标</span><b>0</b></button></div>
+      <div class="right"><button id="deps" class="btn small"><i data-i="Workflow"></i>依赖图</button><label class="search"><i data-i="Search"></i><input type="search" autocomplete="off" id="search" placeholder="搜索任务、项目、ID" title="可搜索目录、节点、队列和项目。用空格组合多个关键词，按 / 快速定位。" aria-label="搜索任务"></label>
+      <label class="filter btn"><i data-i="ListFilter"></i><select id="status" aria-label="任务状态"><option value="">全部状态</option><option value="running">运行中</option><option value="queued">排队中</option><option value="held">已挂起</option><option value="system">系统挂起</option><option value="userheld">用户挂起</option><option value="warning">日志预警</option><option value="completed">已完成</option><option value="other">其他状态</option></select><i data-i="ChevronDown"></i></label></div></div>
+    <div id="filterInfo" hidden><span></span><button id="clearFilters" class="link">清除筛选<i data-i="X"></i></button></div>
+    <p class="note" role="status" id="scopeHint" hidden></p><div id="multibar" hidden></div><div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div><div id="pages"></div>
+  </div>
+</section>
+<section id="tools" hidden></section><section id="archive" hidden></section><section id="trends" hidden></section><section id="files" hidden>
+<div class="title"><h1>远程文件</h1><div class="right"><button class="btn" id="rangeHub"><i data-i="Download"></i>下载中心</button><button class="btn primary" id="fileUpload" disabled><i data-i="Upload"></i>上传文件</button><button class="btn" data-do="new"><i data-i="Plus"></i>提交任务</button></div></div>
+<div class="panel" id="filePanel"></div>
+</section>
+<section id="history" hidden>
+<div class="title"><h1>操作记录</h1><span class="stamp">本机最近 500 条操作</span><button id="dispatchRecords" class="btn right"><i data-i="Workflow"></i>并发调度</button><button id="batchRecords" class="btn primary"><i data-i="Layers"></i>批次记录</button></div>
+<div class="panel" id="records"></div>
+</section>
+<footer><span id="serverTypes"></span><span><i data-i="ShieldCheck"></i>本机管理 · SSH 连接</span></footer>
+</main>
+<dialog id="modal"></dialog><dialog id="promptBox"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

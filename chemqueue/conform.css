@@ -1,0 +1,75 @@
+#promptBox.cf-dialog{width:min(1170px,97vw);max-width:97vw;max-height:95vh}
+.cf-dialog .dlgbody{padding:12px 22px 16px}
+.cf-dialog .dlghead{padding:14px 22px}
+.cf-dialog .dlgfoot{padding:12px 22px;align-items:center}
+.cf-dialog [hidden]{display:none!important}
+.cf-gap{flex:1}
+#cfRoot{font-size:13px;overflow-wrap:anywhere;min-width:0}
+#cfBody,#cfOver,#cfView,#cfReport,#cfStats{min-width:0;max-width:100%}
+#cfRoot .field{margin:0;height:32px;font-size:12.5px;padding:0 7px}
+#cfRoot input.field{width:74px}
+#cfRoot label,.cf-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#cfRoot select{min-width:0;max-width:100%;width:auto}
+#cfCount b{font-size:15px}
+#cfCount span,.cf-muted,#cfFoot,#cfInfo{font-size:12.5px;color:var(--sub)}
+#cfCount em,.cf-badge{background:var(--soft);border-radius:6px;padding:5px 10px;font-size:12px;font-style:normal;color:var(--sub)}
+#cfCount em{margin-left:10px}
+.cf-badge.candidate,.cf-switch [aria-pressed=true],#cfStats b,.cf-table td b{color:var(--blue)}
+.cf-badge.review,#cfWarn{color:#b36b14}
+.dark .cf-badge.review,.dark #cfWarn{color:#ffc776}
+#cfWarn:not(:empty),#cfInfo:not(:empty){padding:9px 12px;background:var(--soft);border-radius:8px;margin-top:9px;max-height:108px;overflow:auto}
+.cf-switch{margin:12px 0;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.cf-switch button{border:0;background:none;font-size:14px;font-weight:600;padding:8px 11px;color:var(--sub);border-bottom:2px solid transparent}
+.cf-switch button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.cf-pair-label{min-width:0;max-width:100%}
+#cfSelect{flex:1}
+#cfView{margin:9px 0 7px}
+.cf-facts{border-radius:10px;background:var(--soft);display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:10px 14px}
+.cf-facts>div{font-size:11px;color:var(--sub)}
+.cf-facts small{display:block;font-size:12px}
+.cf-facts b{font-size:16px;color:var(--ink);font-weight:600}
+#cfMetrics p,#cfStats p{margin:8px 0}
+#cfRoot summary{color:var(--blue);cursor:pointer;white-space:normal}
+.cf-actions{margin:10px 0}
+#cfDecision{font-size:12px;color:var(--sub)}
+.cf-chips{display:flex;flex-wrap:wrap;max-height:140px;overflow:auto;gap:6px;margin-top:8px}
+.cf-chips button{background:var(--soft);color:var(--blue);border:1px solid var(--rule);border-radius:6px;padding:4px 9px}
+#cfClusters{align-items:center;margin:6px 0 10px;color:var(--sub)}
+.cf-team{margin:15px 0 9px;padding-top:13px;border-top:1px solid var(--rule)}
+.cf-team label{margin-left:auto}
+.cf-table{overflow:auto;border:1px solid var(--rule);border-radius:10px;width:100%}
+#cfRoot table{width:100%;font-variant-numeric:tabular-nums;table-layout:auto;white-space:nowrap}
+#cfRoot th,#cfRoot td{padding:7px 11px;font-size:12px;height:auto;text-align:right}
+#cfRoot tr>*:first-child{text-align:left;min-width:135px;max-width:247px;white-space:normal;overflow-wrap:anywhere}
+#cfRoot td small{display:block;color:var(--sub);font-size:12px}
+#cfRoot td code{font-size:11px;overflow-wrap:anywhere;user-select:text}
+#cfRoot td details{font-size:11px}
+.cf-out{background:var(--soft);color:var(--sub)}
+#cfRoot .cf-consent{padding:10px;background:var(--soft);border-radius:8px}
+.cf-consent input{accent-color:var(--blue);flex:none}
+.cf-shares{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+.cf-shares>div{padding:11px 14px;border-radius:8px;border:1px solid var(--rule);font-size:14px}
+#cfStats .cf-line{margin:8px 0}
+.cf-blank{margin:18px 0 8px;padding:45px 20px;text-align:center;border:1px dashed var(--rule);border-radius:12px;background:var(--soft)}
+.cf-blank svg{color:var(--blue);width:32px;height:32px}
+.cf-blank h3{margin:10px auto;font-size:18px}
+.cf-blank p{max-width:620px;margin:9px auto;color:var(--sub)}
+#cfTry{margin-top:12px}
+.en-tools #enRestore[hidden]{display:none!important}
+@media(max-width:780px){
+ .cf-dialog .dlgbody,.cf-dialog .dlghead,.cf-dialog .dlgfoot{padding:10px 12px}
+ .cf-dialog .dlgfoot{gap:6px}
+ .cf-dialog .dlgfoot button,.cf-dialog .cf-line button{font-size:12px;padding:0 8px}
+ .cf-gap{display:none}
+ #cfCount{width:100%}
+ .cf-switch button{height:32px}
+ .cf-facts{grid-template-columns:repeat(3,1fr);padding:8px}
+ #cfRoot .cf-team label{margin-left:0}
+ .cf-pair-label{width:100%}
+}
+@media(max-width:450px){
+ .cf-facts{grid-template-columns:repeat(2,1fr)}
+ #cfRoot label.cf-consent{display:block}
+ .cf-blank{padding:22px 12px}
+}
+
