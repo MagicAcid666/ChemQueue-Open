@@ -66,3 +66,7 @@ ChemQueue Open is independent and has no affiliation with or endorsement from ei
 Restart ChemQueue Open after changing these variables. Use trusted installations only. See [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 See [runtime notices](RUNTIME_NOTICES.txt) and [privacy guidance](SECURITY.md) before redistributing. Mobile viewing uses unencrypted HTTP on trusted networks only. Rescan the QR code after reloading. Single-use browser launch tickets expire after 60 seconds.
+
+## Acknowledgments
+
+魔酸 led the project design and testing. ChatGPT assisted with code and documentation. DeepSeek assisted with code review and bug detection.
